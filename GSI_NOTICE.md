@@ -31,7 +31,7 @@ Releases의 `aoc_dsu_diag_v2_phh-v313-vanilla.img.gz`에 대한 설명입니다.
 
 **만든 과정과 확인 (2026-11-15)**: 위 phh 원본(sparse)을 raw로 바꾸고 이 저장소의 `tools/build_diag_gsi.sh`·`zz_dsu_diag.rc`·`dsudiag.sh`를 그대로 실행해 만들었습니다(`avbtool verify_image` 통과). 실기기 DSU 시험에 쓴 이전 빌드와 블록 단위로 비교하면, ext4 안에서 다른 곳은 두 파일의 **주석 문구**(`zz_dsu_diag.rc` 첫 줄, `build.prop`에 덧붙인 주석 한 줄)와 파일 시각·superblock뿐이고, 실행되는 명령·`dsudiag.sh`·추가된 속성 값은 바이트 단위로 같습니다. 나머지 차이는 해시트리(빌드할 때마다 솔트가 새로 정해짐)입니다.
 
-직접 만들고 싶다면 phh 원본을 내려받아 `tools/build_diag_gsi.sh`를 Linux/WSL에서 실행하세요([README §4](./README.md#4-1단계-진단-gsi-만들기)).
+직접 만들고 싶다면 phh 원본을 내려받아 `tools/build_diag_gsi.sh`를 Linux/WSL에서 실행하세요([DSU_DUMP_GUIDE §4](./DSU_DUMP_GUIDE.md#4-1단계-진단-gsi-만들기)).
 
 ## 라이선스와 소스
 

@@ -321,6 +321,7 @@ Get-FileHash magisk_patched_boot.img                 # 4F8136E2… 인지 한 �
 - ✅ 정상: `Sending 'boot' … OKAY`, `Writing 'boot' … OKAY`, `Finished`. 1~2분 뒤 평소처럼 켜짐
 - ❌ `Partition not found`·`FAILED`: 아무것도 쓰이지 않은 것입니다. `.\fastboot reboot`로 다시 켜고 원인을 확인하세요.
 - ❌ 켜지지 않고 5분 넘게 로고에 멈춤: [RECOVERY.md](./RECOVERY.md)를 보세요.
+  - 로고에서 계속 다시 켜지고 PC가 아무것도 인식하지 못하면: 전원 버튼 옆 **작은 구멍(핀홀)을 유심 핀으로 누른 채** USB를 연결하세요. 분해 없이 복구 모드(Loader)로 들어갑니다 → [RECOVERY.md 4.2 B](./RECOVERY.md#42-loader--maskrom-모드-진입-경로)
 
 ### 5.3. 루팅 확인과 셸 허용
 
@@ -471,4 +472,4 @@ A copy-and-paste guide for **AOC_10W1D** (RK3566, Android 11, firmware `WT10S2CN
 4. **E-Ink Screens app 1.2**: pick a folder and a photo for sleep, power-off, boot logo, boot animation and off-charging screens, or tap **Stock** to revert. The app backs up the logo partition on first run. Theme pack: 9 text-free themes × 5 images.
 5. **Full revert**: Stock for all five screens → reboot → `fastboot flash boot` the stock boot → uninstall both apps.
 
-Emergency recovery (MaskROM + RKDevTool): [RECOVERY.md](./RECOVERY.md).
+Emergency recovery (MaskROM + RKDevTool): [RECOVERY.md](./RECOVERY.md). Boot loop with nothing detected on the PC: hold the pinhole next to the power button while plugging USB in (Loader mode, no disassembly).

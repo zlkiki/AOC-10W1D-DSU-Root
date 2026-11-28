@@ -3,6 +3,7 @@
 Rockchip RK3566 기반 Android 11 E-Ink 태블릿(AOC 10W1D)을 위한 DSU 기반 엔지니어링 툴킷 및 기술 문서입니다. 시스템 파티션 수정 없이 임시 DSU(Dynamic System Updates) 진단 GSI 환경에서 `adb root`를 활성화하여 eMMC 18개 파티션 전체(64MB boot 포함) 덤프, Magisk 30.7 시스템리스 루팅, E-Ink 화면 리소스 제어 및 MaskROM 비상 복구 절차를 다룹니다.
 
 - **대상 기기**: `AOC_10W1D` (10.3" Carta E-Ink, Rockchip RK3566, 4GB RAM, 64GB eMMC, 와콤 EMR, 판매처 표기 `WT10S`, 펌웨어 `WT10S2CN20251225`, Android 11 `RQ2A.210505.003`, 커널 4.19.193)
+- **실물 하우징 (기기 식별용)**: 후면 각인 `宇校智联 EduNaut` · 모델 `YXZL01` · `5.0V⎓2A` · 제조사 `深圳市腾辉共创科技有限公司` (CQC 인증 `YXZL01`~`YXZL07` 10.3" 시리즈). 펌웨어는 `AOC_10W1D` / 보드 `M3-B`로 표시됩니다. 같은 각인이면 이 저장소의 대상 기기일 가능성이 높습니다 → [후면 각인 사진](./images/13_back_label_sn_masked.jpg) (시리얼 가림)
 - **검증 상태**: 검증 기기 1대에서 전 과정 실측 (2026-11-14 ~ 2026-11-15). 다른 AOC 기기에서 초보자 안내서를 따라 한 사용자 보고 1건(성공, 첫 부팅 때 Magisk 확인 단계에서 차이 → [안내서 5.3](./BEGINNER_GUIDE.md#53-루팅-확인과-셸-허용)에 반영)
 - **공개 저장소**: <https://github.com/zlkiki/AOC-10W1D-DSU-Root> (MIT License)
 - **릴리즈 배포**: [Releases v2026.11.14](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/latest) (클린 진단 GSI, 전용 앱, 테마팩, 자동화 도구)
@@ -25,7 +26,8 @@ Rockchip RK3566 기반 Android 11 E-Ink 태블릿(AOC 10W1D)을 위한 DSU 기�
 4. **E-Ink용 테마 그림 (Releases `EinkThemes.zip`, 9종 45장)**:
    - 1404x1872 해상도·16단계 그레이에 맞춘 글자 없는 테마 9종 × 5장. [`tools/aoc_make_eink_themes.py`](./tools/aoc_make_eink_themes.py)로 다시 만들 수 있습니다.
 5. **하드웨어 비상 복구 절차 규명**:
-   - fastbootd로 순정 boot 되돌리기, MaskROM + RKDevTool(`rk3566_loader.bin`) 주소 지정 쓰기를 이 기기에서 실측했습니다. Android가 켜지지 않는 상태에서 MaskROM으로 들어가는 방법은 아직 실측하지 않았습니다([RECOVERY.md](./RECOVERY.md)의 [미검증] 표시).
+   - fastbootd로 순정 boot 되돌리기, MaskROM + RKDevTool(`rk3566_loader.bin`) 주소 지정 쓰기를 이 기기에서 실측했습니다.
+   - **로고에서 계속 재부팅하고 PC가 아무것도 인식하지 못하는 부트루프도 분해 없이 복구**: 상단 전원 버튼 옆 핀홀(VOL+ 다운로드 키)을 누른 채 USB를 연결하면 Loader 모드로 들어갑니다 (2026-11-28 실측, [RECOVERY.md 4.2](./RECOVERY.md#42-loader--maskrom-모드-진입-경로)).
 
 ---
 
@@ -92,7 +94,7 @@ AOC-10W1D-DSU-Root/
 ├── RECOVERY.md                ← 장애 복구 매뉴얼 (fastboot, MaskROM + RKDevTool)
 ├── GSI_NOTICE.md              ← 릴리즈 진단 GSI 출처, 라이선스, 무결성 검증 고지
 ├── LICENSE                    ← MIT License
-├── images/                    ← 가이드 참조용 스크린샷 (12장)
+├── images/                    ← 가이드 참조용 스크린샷·실물 사진 (14장)
 ├── app/                       ← 온디바이스 앱 소스코드 (EinkScreens v1.2)
 │   ├── AndroidManifest.xml
 │   ├── build.py               ← Android SDK 기반 단독 빌드 스크립트 (Gradle 미사용)
@@ -123,12 +125,13 @@ AOC-10W1D-DSU-Root/
 | **[BEGINNER_GUIDE.md](./BEGINNER_GUIDE.md)** | Step-by-step PowerShell walk-through (Backup → Magisk Root → Screens App → Themes) | End Users | [BEGINNER_GUIDE.md](./BEGINNER_GUIDE.md) |
 | **[DSU_DUMP_GUIDE.md](./DSU_DUMP_GUIDE.md)** | Core DSU engineering spec, USB gadget bug analysis, diagnostic GSI build, eMMC dump | Developers, Engineers | [DSU_DUMP_GUIDE.md](./DSU_DUMP_GUIDE.md) |
 | **[MAGISK_AND_SCREENS.md](./MAGISK_AND_SCREENS.md)** | Magisk 30.7 structure, U-Boot logo (RKEL), hwcomposer `/data/misc/eink` analysis | System Customizers | [MAGISK_AND_SCREENS.md](./MAGISK_AND_SCREENS.md) |
-| **[RECOVERY.md](./RECOVERY.md)** | Emergency recovery via Fastbootd and hardware MaskROM / RKDevTool | Troubleshooting | [RECOVERY.md](./RECOVERY.md) |
+| **[RECOVERY.md](./RECOVERY.md)** | Emergency recovery via Fastbootd, the top pinhole (VOL+ download key → Loader mode, no disassembly) and MaskROM / RKDevTool | Troubleshooting | [RECOVERY.md](./RECOVERY.md) |
 | **[GSI_NOTICE.md](./GSI_NOTICE.md)** | Upstream phh v313 source, open-source licenses, privacy verification, SHA-256 hashes | Reference | [GSI_NOTICE.md](./GSI_NOTICE.md) |
 | **[`app/`](./app/)** | Pure Java/SDK on-device screen switcher source (`EinkScreens v1.2`, 57KB) | App Developers | [app/](./app/) |
 | **[`tools/`](./tools/)** | Diagnostic GSI builder, dump tools, device patchers, theme image generator | CLI Users | [tools/](#저장소-파일-구조-repository-structure) |
 
-- **Target Device**: `AOC_10W1D` (Rockchip RK3566, Android 11, A-only with dynamic partitions, factory unlocked bootloader, 10.3" Carta E-Ink).
+- **Target Device**: `AOC_10W1D` (Rockchip RK3566, Android 11, A-only with dynamic partitions, factory unlocked bootloader, 10.3" Carta E-Ink). Physical housing is engraved `宇校智联 EduNaut`, model `YXZL01` (board `M3-B`); see the [back label photo](./images/13_back_label_sn_masked.jpg) (serial masked).
+- **Boot-loop recovery without disassembly**: the small pinhole next to the power button is the U-Boot VOL+ download key. Hold it while plugging USB in to get `Found One LOADER Device` in RKDevTool, then rewrite `boot` ([RECOVERY.md](./RECOVERY.md), verified 2026-11-28).
 - **Rationale for DSU**: The vendor does not provide factory firmware. RKDevTool fails past LBA 32MB (`0xCC` padding). Fastbootd lacks the `fetch` command. DSU provides an isolated `adb root` environment to safely read all raw block devices.
 - **Core Engineering Solution**: Standard GSIs hang on the boot logo because `sys.usb.config=adb,mtp` does not match vendor USB gadget triggers, and the framework crash-loops on the E-Ink display HAL. The custom diagnostic GSI injects an init service that forces `setprop sys.usb.config adb` and starts `adbd` at 150 seconds, successfully bringing up `adb root`.
 
