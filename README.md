@@ -106,7 +106,7 @@ AOC-10W1D-DSU-Root/
     ├── aoc_full_rom_dump.py   ← eMMC 전체 파티션 SHA-256 무결성 검증 덤프 도구
     ├── aoc_backup_partitions.sh ← DSU root 셸 온디바이스 백업 스크립트
     ├── aoc_magisk_patch.sh    ← 온디바이스 boot.img Magisk 패치 스크립트
-    ├── bootimg_check.py       ← boot 이미지 헤더 및 ramdisk 검증 도구
+    ├── bootimg_check.py       ← boot 이미지 헤더·ramdisk 비교 및 RSCE(DTB) SHA-1 무결성 검증 도구
     ├── eink_logo.py           ← logo 파티션(RKEL/GR04) 언팩/팩 도구
     ├── make_bootanim_module.py ← bootanimation.zip 교체 Magisk 모듈 생성기
     └── aoc_make_eink_themes.py ← E-Ink 전용 테마 9종(45장) 생성기

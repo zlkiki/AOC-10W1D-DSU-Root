@@ -539,7 +539,7 @@ aoc_dsu_root_guide/
     ├── aoc_full_rom_dump.py   ← preflight / install-dsu / reboot-dsu / dump / crosscheck
     ├── aoc_backup_partitions.sh ← DSU root 셸에서 전체 백업 (기기에서 실행, Python 불필요)
     ├── aoc_magisk_patch.sh    ← 순정 boot를 기기 안에서 Magisk 패치 (Python 불필요)
-    ├── bootimg_check.py       ← boot 이미지 섹션 비교 (Magisk 패치 검증)
+    ├── bootimg_check.py       ← boot 이미지 섹션 비교 및 RSCE(DTB) 해시 무결성 검증 (verify/diff)
     ├── eink_logo.py           ← logo 파티션(RKEL/GR04) 풀기·조립·검증
     ├── make_bootanim_module.py ← /odm/media/bootanimation.zip 교체 Magisk 모듈 생성
     └── aoc_make_eink_themes.py ← Releases 테마 그림 9종×5장 생성기 (Pillow, numpy)

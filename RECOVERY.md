@@ -150,14 +150,21 @@
 
 ---
 
-### 4.6. boot 이미지를 직접 고칠 때 주의 (부트루프 사례)
+### 4.6. boot 이미지를 직접 고칠 때 주의 (부트루프 사례 및 사전 검증)
 
 Magisk 패치처럼 검증된 도구가 아니라 boot 이미지 안의 커널 DTB 값을 직접 바꾸면, 로고에서 무한 재부팅하고 PC에서 아무 장치도 인식되지 않는 상태가 될 수 있습니다. 이 기기에서 실제로 발생했고, 4.2 B(상단 핀홀) + 4.3 절차로 복구했습니다 [검증 완료].
 
 - 이 기기의 boot 이미지는 커널 DTB를 두 곳에 갖고 있습니다: 헤더 v2의 `dtb` 영역, 그리고 `second` 영역의 Rockchip 리소스(`RSCE`) 안 `rk-kernel.dtb`.
 - 리소스 항목(`tag[4] name[220] hash[32] hash_size blk_offset size`)에는 **`rk-kernel.dtb`의 SHA1**(`hash_size=20`)이 들어 있고, U-Boot가 부팅할 때 검사합니다 (불일치 시 `Invalid DTB hash !`). 헤더의 `id`(SHA1)도 별도로 검사합니다.
-- **추정 원인 (미확정)**: DTB를 고친 뒤 헤더 `id`만 다시 계산하고 리소스 항목의 SHA1은 그대로 두어 U-Boot가 커널 DTB를 거부했을 가능성이 높습니다. 패치한 이미지를 다시 검사해 확정되면 이 절을 갱신합니다.
-- boot를 직접 고치기 전에는 반드시 **원본 boot 백업**을 PC에 두고, 4.2 B 진입이 되는지 미리 알아 두십시오.
+- **확정 원인 (실측 검증 완료)**: 11-27 부트루프를 일으킨 패치 이미지와 원본 이미지를 바이너리 대조한 결과, 두 DTB 값과 boot 헤더 `id`만 갱신하고 **`RSCE` 리소스 항목의 `rk-kernel.dtb` SHA1(오프셋 224~243)을 그대로 두어** U-Boot가 커널 DTB 로드를 거부하고 부트루프가 발생했음이 확인되었습니다.
+- **위험도를 낮추는 필수 안전 절차**:
+  1. 작업 전 반드시 **원본 `boot.img` 백업**을 PC에 두고, 4.2 B(상단 핀홀) 진입이 되는지 확인합니다.
+  2. DTB를 수정했다면 `RSCE` 내 `rk-kernel.dtb`와 헤더 v2 `dtb`를 동일하게 맞춘 뒤, **`RSCE` 항목 SHA1을 먼저 갱신하고 `boot` 헤더 `id`(SHA1)를 마지막에 재계산**합니다.
+  3. 기기에 쓰기 전에 반드시 검증 도구로 무결성 검사를 통과(`합격`)하는지 확인하십시오:
+     ```powershell
+     python tools\bootimg_check.py verify patched_boot.img
+     ```
+     *(boot 헤더 `id`, `RSCE` 10개 엔트리 해시, FDT 매직 `0xd00dfeed`, 두 DTB 바이트 일치 여부를 모두 검사하여 해시 누락 이미지를 플래싱 전에 차단합니다.)*
 
 ---
 
@@ -171,4 +178,4 @@ Recovery procedure hierarchy:
 4. **Android Bootable**: Run `adb reboot fastboot` → `fastboot flash boot aoc_backup\boot.img`. [Verified]
 5. **Boot loop, PC detects nothing**: Unplug USB → hold power 10–15 s → press and hold the **pinhole next to the power button** (it is the VOL+ / download key, not a reset) → plug USB in → RKDevTool shows `Found One LOADER Device`. Then write only the **Boot** row (see 6). [Verified]
 6. **Android Unbootable**: Enter Loader mode (pinhole, above) or MaskROM mode (holding the power button works only when U-Boot itself is damaged), open RKDevTool **Download Image** tab, check only **Boot** in Loader mode, or Loader (`rk356x_spl_loader_*.bin`) + Boot in MaskROM mode, set Boot (`aoc_backup\boot.img` at LBA `0x0000D800`), check **Write by Address**, and execute **Run**. Logo recovery is at LBA `0x007FB800`. [Verified]
-7. **Hand-editing boot.img**: the RSCE resource entry for `rk-kernel.dtb` carries its own SHA1 that U-Boot verifies (`Invalid DTB hash !`), in addition to the header `id`. Our boot loop after a DTB edit was most likely caused by updating only the header `id` (unconfirmed).
+7. **Hand-editing boot.img**: the RSCE resource entry for `rk-kernel.dtb` carries its own SHA1 that U-Boot verifies (`Invalid DTB hash !`), in addition to the header `id`. Binary inspection of our 2026-11-27 boot-loop image confirmed that updating both DTBs and the header `id` while leaving the RSCE `rk-kernel.dtb` SHA1 stale causes the boot loop. Before flashing any custom `boot.img`, always run `python tools/bootimg_check.py verify <image>` to verify both header `id` and all RSCE entry hashes.
