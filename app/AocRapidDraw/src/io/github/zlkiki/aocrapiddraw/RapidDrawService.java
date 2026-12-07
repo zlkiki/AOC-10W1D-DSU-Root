@@ -24,7 +24,7 @@ import android.view.WindowManager;
 import com.wetao.note.WetaoNoteNative;
 
 /**
- * Stage 2 MVP Foreground Service:
+ * Foreground Service:
  * - Persistent notification for watched note apps
  * - Auto ON/OFF per target package (with per-package saved Rect)
  * - Inactivity debounce clear + optional max-hold periodic clear + immediate scroll clear
@@ -377,7 +377,7 @@ public class RapidDrawService extends Service {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (nm != null && nm.getNotificationChannel(CHANNEL_ID) == null) {
             NotificationChannel ch = new NotificationChannel(
-                    CHANNEL_ID, "AOC RapidDraw MVP", NotificationManager.IMPORTANCE_LOW);
+                    CHANNEL_ID, "AOC RapidDraw", NotificationManager.IMPORTANCE_LOW);
             nm.createNotificationChannel(ch);
         }
     }

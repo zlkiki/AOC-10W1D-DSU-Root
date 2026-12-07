@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AOC RapidDraw MVP</string>
+    <string name="app_name">AOC RapidDraw</string>
     <string name="a11y_service_label">AOC RapidDraw 자동활성·스크롤감지</string>
     <string name="a11y_service_desc">지정된 외부 필기 앱 실행 시 초저지연 오버레이를 자동 켜고, 스크롤 발생 시 임시 필기를 즉시 지웁니다.</string>
 </resources>

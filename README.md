@@ -25,7 +25,7 @@ Rockchip RK3566 기반 Android 11 E-Ink 태블릿(AOC 10W1D)을 위한 DSU 기�
    - 슬립, 종료, 부팅 로고, 부팅 애니메이션, 꺼진 상태 충전 등 5개 화면을 16단계 오차확산(디더링)으로 변환 및 적용. 순정 복원 기능 지원.
 4. **E-Ink용 테마 그림 (Releases `EinkThemes.zip`, 9종 45장)**:
    - 1404x1872 해상도·16단계 그레이에 맞춘 글자 없는 테마 9종 × 5장. [`tools/aoc_make_eink_themes.py`](./tools/aoc_make_eink_themes.py)로 다시 만들 수 있습니다.
-5. **무루팅 초저지연 필기 오버레이 (`AocRapidDraw v0.2-mvp`)**:
+5. **무루팅 초저지연 필기 오버레이 (`AocRapidDraw v0.2`)**:
    - 순정 `/system/lib64/libwetao3.so`를 비독점 JNI 브리지로 연동해 루팅 없이 OneNote·Saber·Xodo·Obsidian 등 외부 앱 위에 `15~25ms`급 Wacom EMR 임시 잉크 오버레이를 제공합니다 ([`app/AocRapidDraw/`](./app/AocRapidDraw/README.md)).
    - 앱별 필기 허용 구역(툴바 제외), 선 굵기/필압/소거 타이머, 스크롤 즉시 소거를 지원합니다.
 6. **하드웨어 비상 복구 절차 규명**:
@@ -101,7 +101,7 @@ AOC-10W1D-DSU-Root/
 ├── images/                    ← 가이드 참조용 스크린샷·실물 사진 (14장)
 ├── app/                       ← 온디바이스 앱 소스코드 모음 (Gradle 미사용 단독 빌드, [app/README.md](./app/README.md))
 │   ├── EinkScreens/           ← [루팅] E-Ink 5대 화면 교체 앱 (v1.2, build.py)
-│   └── AocRapidDraw/          ← [무루팅] 외부 필기 앱 초저지연 오버레이 앱 (v0.2-mvp, build.py)
+│   └── AocRapidDraw/          ← [무루팅] 외부 필기 앱 초저지연 오버레이 앱 (v0.2, build.py)
 └── tools/                     ← 자동화 및 엔지니어링 스크립트
     ├── build_diag_gsi.sh      ← phh GSI 기반 진단 GSI 빌드 스크립트 (Linux/WSL)
     ├── zz_dsu_diag.rc         ← init 진단 서비스 설정 파일
@@ -131,7 +131,7 @@ AOC-10W1D-DSU-Root/
 | **[RECOVERY.md](./RECOVERY.md)** | Emergency recovery via Fastbootd, the top pinhole (VOL+ download key → Loader mode, no disassembly) and MaskROM / RKDevTool | Troubleshooting | [RECOVERY.md](./RECOVERY.md) |
 | **[GSI_NOTICE.md](./GSI_NOTICE.md)** | Upstream phh v313 source, open-source licenses, privacy verification, SHA-256 hashes | Reference | [GSI_NOTICE.md](./GSI_NOTICE.md) |
 | **[`app/EinkScreens/`](./app/EinkScreens/README.md)** | *(Root)* Pure Java/SDK on-device screen switcher source (`EinkScreens v1.2`, 57KB) | App Developers | [app/EinkScreens/](./app/EinkScreens/README.md) |
-| **[`app/AocRapidDraw/`](./app/AocRapidDraw/README.md)** | *(No-Root)* Pure Java/SDK low-latency Wacom EMR overlay for third-party note apps (`v0.2-mvp`) | Note-Taking Users | [app/AocRapidDraw/](./app/AocRapidDraw/README.md) |
+| **[`app/AocRapidDraw/`](./app/AocRapidDraw/README.md)** | *(No-Root)* Pure Java/SDK low-latency Wacom EMR overlay for third-party note apps (`v0.2`) | Note-Taking Users | [app/AocRapidDraw/](./app/AocRapidDraw/README.md) |
 | **[`tools/`](./tools/)** | Diagnostic GSI builder, dump tools, device patchers, theme image generator | CLI Users | [tools/](#저장소-파일-구조-repository-structure) |
 
 - **Target Device**: `AOC_10W1D` (Rockchip RK3566, Android 11, A-only with dynamic partitions, factory unlocked bootloader, 10.3" Carta E-Ink). Physical housing is engraved `宇校智联 EduNaut`, model `YXZL01` (board `M3-B`); see the [back label photo](./images/13_back_label_sn_masked.jpg) (serial masked).

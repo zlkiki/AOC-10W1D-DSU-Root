@@ -1,9 +1,9 @@
 # ✍️ AOC RapidDraw (`AocRapidDraw`) 사용 설명서
 
-> **버전 / 패키지**: `v0.2-mvp` (`io.github.zlkiki.aocrapiddraw`)  
+> **버전 / 패키지**: `v0.2` (`io.github.zlkiki.aocrapiddraw`)  
 > **지원 기기**: **AOC 10W1D (`YXZL01`)** 및 동일 펌웨어(`wetao` Android 11) E-Ink 태블릿  
 > **루팅 필요 여부**: **불필요 (순정 기기 그대로 설치 가능)**  
-> **바로 다운로드**: [**`AocRapidDraw-v0.2-mvp.apk` (`~74 KB`)**](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/download/rapiddraw-v0.2-mvp/AocRapidDraw-v0.2-mvp.apk) ([릴리즈 페이지](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/tag/rapiddraw-v0.2-mvp))
+> **바로 다운로드**: [**`AocRapidDraw-v0.2.apk` (`~74 KB`)**](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/download/rapiddraw-v0.2/AocRapidDraw-v0.2.apk) ([릴리즈 페이지](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/tag/rapiddraw-v0.2))
 
 ---
 
@@ -22,20 +22,20 @@ AOC 10W1D는 기본으로 들어 있는 노트 앱에서는 펜이 바로바로 
 ## 2. 📥 다운로드 및 설치 방법 (왕초보 단계별 안내)
 
 ### 1단계. APK 설치 파일 다운로드
-- **다운로드 링크**: [**AocRapidDraw-v0.2-mvp.apk 내려받기**](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/download/rapiddraw-v0.2-mvp/AocRapidDraw-v0.2-mvp.apk) (`74,283 bytes`)
-- *(또는 저장소 우측 **Releases** → **`AocRapidDraw v0.2-mvp`** → `AocRapidDraw-v0.2-mvp.apk` 클릭)*
+- **다운로드 링크**: [**AocRapidDraw-v0.2.apk 내려받기**](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/download/rapiddraw-v0.2/AocRapidDraw-v0.2.apk) (`~74 KB`)
+- *(또는 저장소 우측 **Releases** → **`AocRapidDraw v0.2`** → `AocRapidDraw-v0.2.apk` 클릭)*
 
 ### 2단계. 태블릿에 앱 설치하기
 아래 두 가지 방법 중 편한 쪽 한 가지만 선택하세요.
 
 - **방법 A — PC 없이 태블릿에서 바로 설치 (가장 쉬움)**
   1. AOC 10W1D 태블릿의 웹 브라우저(크롬 등)로 위 다운로드 링크를 눌러 `.apk` 파일을 받습니다.
-  2. 상단 다운로드 완료 알림을 누르거나, 파일 관리자 앱에서 **`Download` 폴더 안의 `AocRapidDraw-v0.2-mvp.apk`**를 터치합니다.
+  2. 상단 다운로드 완료 알림을 누르거나, 파일 관리자 앱에서 **`Download` 폴더 안의 `AocRapidDraw-v0.2.apk`**를 터치합니다.
   3. *"출처를 알 수 없는 앱 설치"* 안내가 나오면 **허용**을 켜고 **[설치]**를 누릅니다.
 
 - **방법 B — PC에서 USB/무선 ADB로 설치 (개발자 옵션이 켜져 있는 경우)**
   ```powershell
-  adb install -r AocRapidDraw-v0.2-mvp.apk
+  adb install -r AocRapidDraw-v0.2.apk
   ```
 
 ### 3단계. 처음 1회 필수 권한 2개 켜기
@@ -131,7 +131,7 @@ python build.py
 **AOC RapidDraw (`io.github.zlkiki.aocrapiddraw`)** brings **no-root, low-latency (~15–25 ms) E-Ink handwriting** to third-party Android note apps (OneNote, Saber, Nebo, Obsidian, Xodo, etc.) on **AOC 10W1D (`YXZL01`)** and compatible Viwoods (`wetao`) Android 11 tablets.
 
 - **Quick Start for End Users (No Root Required)**:
-  1. Download [`AocRapidDraw-v0.2-mvp.apk`](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/download/rapiddraw-v0.2-mvp/AocRapidDraw-v0.2-mvp.apk) (~74 KB) on your tablet or PC (`adb install -r AocRapidDraw-v0.2-mvp.apk`).
+  1. Download [`AocRapidDraw-v0.2.apk`](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/download/rapiddraw-v0.2/AocRapidDraw-v0.2.apk) (~74 KB) on your tablet or PC (`adb install -r AocRapidDraw-v0.2.apk`).
   2. Open the app and grant the 2 required permissions shown at the top (**Display over other apps** and **Accessibility service**).
   3. Add your target note-taking app, tap **[앱 열고 구역 설정]** to frame the writing canvas below the toolbar, and tap save. Rapid ink will now engage automatically whenever you open that app.
 - **How It Works (Technical)**: Runs a non-touchable/non-focusable pass-through overlay while calling the stock system's `/system/lib64/libwetao3.so` (already exposed via `public.libraries.txt` to `untrusted_app`) to read Wacom EMR input non-exclusively (without `EVIOCGRAB`) and draw 15–25 ms temporary strokes directly onto `/dev/ebc`, clearing automatically on idle timeout or `TYPE_VIEW_SCROLLED`. No vendor `.so` binary is bundled.

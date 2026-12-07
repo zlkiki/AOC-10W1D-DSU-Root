@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * E-Ink refined MVP control console with high-contrast cards, active state chips,
+ * E-Ink refined control console with high-contrast cards, active state chips,
  * monochrome app icons, and quick per-app region/clear tuning.
  */
 public class MainActivity extends Activity {
