@@ -531,7 +531,7 @@ aoc_dsu_root_guide/
 ├── GSI_NOTICE.md              ← Releases 진단 GSI 출처·라이선스·무결성 고지
 ├── LICENSE                    ← MIT
 ├── images/                    ← 가이드 화면 캡처 이미지
-├── app/                       ← 'E-Ink 화면 바꾸기' 앱 소스 (EinkScreens v1.2)
+├── app/                       ← 온디바이스 앱 소스 (`EinkScreens/` 화면 교체, `AocRapidDraw/` 무루팅 초저지연 필기)
 └── tools/
     ├── build_diag_gsi.sh      ← phh GSI → 진단 GSI 빌드 (Linux/WSL)
     ├── zz_dsu_diag.rc         ← GSI에 주입되는 init 스크립트

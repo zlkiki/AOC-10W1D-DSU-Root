@@ -25,7 +25,10 @@ Rockchip RK3566 기반 Android 11 E-Ink 태블릿(AOC 10W1D)을 위한 DSU 기�
    - 슬립, 종료, 부팅 로고, 부팅 애니메이션, 꺼진 상태 충전 등 5개 화면을 16단계 오차확산(디더링)으로 변환 및 적용. 순정 복원 기능 지원.
 4. **E-Ink용 테마 그림 (Releases `EinkThemes.zip`, 9종 45장)**:
    - 1404x1872 해상도·16단계 그레이에 맞춘 글자 없는 테마 9종 × 5장. [`tools/aoc_make_eink_themes.py`](./tools/aoc_make_eink_themes.py)로 다시 만들 수 있습니다.
-5. **하드웨어 비상 복구 절차 규명**:
+5. **무루팅 초저지연 필기 오버레이 (`AocRapidDraw v0.2-mvp`)**:
+   - 순정 `/system/lib64/libwetao3.so`를 비독점 JNI 브리지로 연동해 루팅 없이 OneNote·Saber·Xodo·Obsidian 등 외부 앱 위에 `15~25ms`급 Wacom EMR 임시 잉크 오버레이를 제공합니다 ([`app/AocRapidDraw/`](./app/AocRapidDraw/README.md)).
+   - 앱별 필기 허용 구역(툴바 제외), 선 굵기/필압/소거 타이머, 스크롤 즉시 소거를 지원합니다.
+6. **하드웨어 비상 복구 절차 규명**:
    - fastbootd로 순정 boot 되돌리기, MaskROM + RKDevTool(`rk3566_loader.bin`) 주소 지정 쓰기를 이 기기에서 실측했습니다.
    - **로고에서 계속 재부팅하고 PC가 아무것도 인식하지 못하는 부트루프도 분해 없이 복구**: 상단 전원 버튼 옆 핀홀(VOL+ 다운로드 키)을 누른 채 USB를 연결하면 Loader 모드로 들어갑니다 (2026-11-28 실측, [RECOVERY.md 4.2](./RECOVERY.md#42-loader--maskrom-모드-진입-경로)).
 
@@ -42,7 +45,8 @@ Rockchip RK3566 기반 Android 11 E-Ink 태블릿(AOC 10W1D)을 위한 DSU 기�
 | **Magisk 루팅 & 화면 커스텀**<br>`MAGISK_AND_SCREENS.md` | Magisk 30.7 구조, `logo` 파티션 RKEL 헤더 분석, `/data/misc/eink` 및 부팅 애니메이션 수동 제어 규격 | 시스템 제어 분석가 | [MAGISK_AND_SCREENS.md](./MAGISK_AND_SCREENS.md) |
 | **비상 복구 매뉴얼**<br>`RECOVERY.md` | 부팅 중단, ADB 미검출, 화면 오류 시 Fastbootd 및 MaskROM/RKDevTool 기반 순정 팩토리 롤백 절차 | 장애 복구 상황 | [RECOVERY.md](./RECOVERY.md) |
 | **진단 GSI 고지 및 라이선스**<br>`GSI_NOTICE.md` | phh AOSP v313 원본 출처, 오픈소스 라이선스, 개인정보 완전 제거 검증 및 SHA-256 해시 고지 | 검증 및 라이선스 확인 | [GSI_NOTICE.md](./GSI_NOTICE.md) |
-| **화면 제어 앱 소스코드**<br>`app/` | 순수 Java/SDK 기반 E-Ink 화면 변환 및 적용 앱 소스 (`EinkScreens v1.2`, 57KB) | 앱 빌더, 개발자 | [app/](./app/) |
+| **화면 제어 앱 (`EinkScreens v1.2`)**<br>`app/EinkScreens/` | (루팅 필요) 순수 Java/SDK 기반 E-Ink 5대 화면 변환·적용 앱 소스 (57KB) | 화면 커스텀 개발자 | [app/EinkScreens/](./app/EinkScreens/README.md) |
+| **초저지연 필기 앱 (`AocRapidDraw v0.2`)**<br>`app/AocRapidDraw/` | **(무루팅)** 외부 필기 앱 위 `/dev/ebc` Wacom EMR 초저지연 오버레이 앱 소스 | 필기 앱 사용자·개발자 | [app/AocRapidDraw/](./app/AocRapidDraw/README.md) |
 | **자동화 스크립트 모음**<br>`tools/` | 진단 GSI 빌더, eMMC 덤프 도구, 온디바이스 Magisk 패처, 테마 생성기 | CLI 작업자 | [tools/](#저장소-파일-구조-repository-structure) |
 
 ---
@@ -95,10 +99,9 @@ AOC-10W1D-DSU-Root/
 ├── GSI_NOTICE.md              ← 릴리즈 진단 GSI 출처, 라이선스, 무결성 검증 고지
 ├── LICENSE                    ← MIT License
 ├── images/                    ← 가이드 참조용 스크린샷·실물 사진 (14장)
-├── app/                       ← 온디바이스 앱 소스코드 (EinkScreens v1.2)
-│   ├── AndroidManifest.xml
-│   ├── build.py               ← Android SDK 기반 단독 빌드 스크립트 (Gradle 미사용)
-│   └── src/io/github/zlkiki/einkscreens/ (MainActivity, Root, Img, Logo, BootAnim)
+├── app/                       ← 온디바이스 앱 소스코드 모음 (Gradle 미사용 단독 빌드, [app/README.md](./app/README.md))
+│   ├── EinkScreens/           ← [루팅] E-Ink 5대 화면 교체 앱 (v1.2, build.py)
+│   └── AocRapidDraw/          ← [무루팅] 외부 필기 앱 초저지연 오버레이 앱 (v0.2-mvp, build.py)
 └── tools/                     ← 자동화 및 엔지니어링 스크립트
     ├── build_diag_gsi.sh      ← phh GSI 기반 진단 GSI 빌드 스크립트 (Linux/WSL)
     ├── zz_dsu_diag.rc         ← init 진단 서비스 설정 파일
@@ -127,7 +130,8 @@ AOC-10W1D-DSU-Root/
 | **[MAGISK_AND_SCREENS.md](./MAGISK_AND_SCREENS.md)** | Magisk 30.7 structure, U-Boot logo (RKEL), hwcomposer `/data/misc/eink` analysis | System Customizers | [MAGISK_AND_SCREENS.md](./MAGISK_AND_SCREENS.md) |
 | **[RECOVERY.md](./RECOVERY.md)** | Emergency recovery via Fastbootd, the top pinhole (VOL+ download key → Loader mode, no disassembly) and MaskROM / RKDevTool | Troubleshooting | [RECOVERY.md](./RECOVERY.md) |
 | **[GSI_NOTICE.md](./GSI_NOTICE.md)** | Upstream phh v313 source, open-source licenses, privacy verification, SHA-256 hashes | Reference | [GSI_NOTICE.md](./GSI_NOTICE.md) |
-| **[`app/`](./app/)** | Pure Java/SDK on-device screen switcher source (`EinkScreens v1.2`, 57KB) | App Developers | [app/](./app/) |
+| **[`app/EinkScreens/`](./app/EinkScreens/README.md)** | *(Root)* Pure Java/SDK on-device screen switcher source (`EinkScreens v1.2`, 57KB) | App Developers | [app/EinkScreens/](./app/EinkScreens/README.md) |
+| **[`app/AocRapidDraw/`](./app/AocRapidDraw/README.md)** | *(No-Root)* Pure Java/SDK low-latency Wacom EMR overlay for third-party note apps (`v0.2-mvp`) | Note-Taking Users | [app/AocRapidDraw/](./app/AocRapidDraw/README.md) |
 | **[`tools/`](./tools/)** | Diagnostic GSI builder, dump tools, device patchers, theme image generator | CLI Users | [tools/](#저장소-파일-구조-repository-structure) |
 
 - **Target Device**: `AOC_10W1D` (Rockchip RK3566, Android 11, A-only with dynamic partitions, factory unlocked bootloader, 10.3" Carta E-Ink). Physical housing is engraved `宇校智联 EduNaut`, model `YXZL01` (board `M3-B`); see the [back label photo](./images/13_back_label_sn_masked.jpg) (serial masked).

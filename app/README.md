@@ -1,15 +1,10 @@
-# E-Ink Screens (E-Ink 화면 바꾸기)
+# AOC 10W1D 전용 온디바이스 앱 모음 (`app/`)
 
-Rooted (Magisk) AOC 10W1D app: pick a photo for the sleep, power-off, boot logo, boot animation and off-charging screens, or restore stock. 루팅(Magisk)된 AOC 10W1D에서 사진을 골라 슬립·종료·부팅 로고·부팅 애니메이션·꺼진 상태 충전 화면을 바꾸거나 순정으로 되돌리는 앱입니다.
+이 디렉토리는 AOC 10W1D (`YXZL01` / RK3566 / Android 11) 환경에서 Gradle 없이 순수 Java + Android SDK만으로 빌드할 수 있는 온디바이스 앱 소스코드를 제공합니다.
 
-| 화면 | 기록 위치 |
-|:---|:---|
-| 슬립 | `/data/misc/eink/standby*.png` (4종 같은 그림) |
-| 종료 | `/data/misc/eink/poweroff*.png` + logo `0x200` |
-| 부팅 로고 | logo `0x1`, `0x2` |
-| 꺼진 상태 충전 | logo `0x4~0x80`(배터리 칸 자동), `0x100`(저전력) |
-| 부팅 애니메이션 | Magisk 모듈 `/data/adb/modules/eink_bootanim` (bind mount) |
+| 앱 | 패키지 ID | 루팅 필요 | 주요 기능 | APK 다운로드 |
+| :--- | :--- | :---: | :--- | :--- |
+| **[EinkScreens (`v1.2`)](./EinkScreens/README.md)** | `io.github.zlkiki.einkscreens` | 필요 (Magisk) | 슬립·종료·부팅 로고·부팅 애니메이션·충전 화면 5종 커스텀 및 순정 복원 | [GitHub Releases](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/latest) |
+| **[AocRapidDraw (`v0.2-mvp`)](./AocRapidDraw/README.md)** | `io.github.zlkiki.aocrapiddraw` | **불필요 (순정 OK)** | OneNote·Saber·Xodo·Obsidian 등 외부 필기 앱 위 Wacom EMR 초저지연(15~25ms) 오버레이 | [GitHub Releases](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases) |
 
-- 첫 실행 때 logo 파티션을 `/sdcard/EinkScreens/backup/logo_original.img`에 백업하고, [순정으로]는 이 백업에서 해당 엔트리만 되돌립니다. 이미 logo를 바꾼 기기라면 이 파일을 순정 logo로 교체하세요.
-- logo 기록은 `/dev/block/by-name/logo`(16MB, RKEL 헤더 확인)로만 하며, 기록 후 다시 읽어 SHA-256을 비교합니다.
-- 빌드: `python build.py OUTDIR` (Android SDK build-tools 34 + platforms;android-30, JDK, Gradle 불필요). 환경변수 `KEYSTORE_PASS` 필요.
+> 두 앱 모두 [MIT License](../LICENSE)로 배포됩니다.

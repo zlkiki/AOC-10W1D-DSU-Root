@@ -9,4 +9,6 @@ diag_gsi_out/
 *.apk
 *.idsig
 *.jks
+*.keystore
 app/out/
+app/*/out/
