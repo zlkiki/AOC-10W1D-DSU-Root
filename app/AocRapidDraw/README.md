@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 📌 이 앱은 무엇인가요? (쉬운 설명)
+## 1. 📌 이 앱은 무엇인가요?
 
 AOC 10W1D는 기본으로 들어 있는 노트 앱에서는 펜이 바로바로 따라오지만, Play 스토어 등에서 따로 설치한 **Microsoft OneNote, Saber, Nebo, Obsidian** 같은 일반 필기 앱에서는 펜을 긋고 **잠깐 뒤에 선이 뒤늦게 나타나는 현상(지연)**이 생겨 필기하기가 어렵습니다.
 
@@ -19,7 +19,7 @@ AOC 10W1D는 기본으로 들어 있는 노트 앱에서는 펜이 바로바로 
 
 ---
 
-## 2. 📥 다운로드 및 설치 방법 (왕초보 단계별 안내)
+## 2. 📥 다운로드 및 설치 방법
 
 ### 1단계. APK 설치 파일 다운로드
 - **다운로드 링크**: [**AocRapidDraw-v0.2.apk 내려받기**](https://github.com/zlkiki/AOC-10W1D-DSU-Root/releases/download/rapiddraw-v0.2/AocRapidDraw-v0.2.apk) (`~74 KB`)
